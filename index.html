@@ -9,7 +9,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <!-- icon fonts (same libraries al-folio uses): Font Awesome for email/GitHub/LinkedIn,
        Academicons (vendored locally in util/) for Google Scholar -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css" integrity="sha256-mUZM63G8m73Mcidfrv5E+Y61y7a12O5mW4ezU3bxqW4=" crossorigin="anonymous">
@@ -84,7 +84,8 @@
             </p>
             <p>
               My research focuses on (1) energy-efficient systems for AI and LLM datacenters and
-              (2) efficient agentic LLM systems with bounded performance. More broadly, I am interested
+              (2) efficient agentic LLM systems
+              [<a href="https://x1anwang.github.io/" target="_blank" rel="noopener">BrowSA@ICLR'27</a>] with bounded performance. More broadly, I am interested
               in computer systems, including learned systems
               [<a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ECRTS.2026.17" target="_blank" rel="noopener">MPORA@ECRTS'26</a>,
               <a href="https://dl.acm.org/doi/abs/10.1145/3564625.3567992" target="_blank" rel="noopener">ENIDrift@ACSAC'22</a>]
@@ -97,6 +98,9 @@
               I enjoy building efficient systems and exploring new research ideas. If you share similar interests,
               I'd be happy to chat about related topics!
             </p>
+            <div class="callout">
+              I am looking for a <strong>research internship for Summer 2027</strong>. Feel free to reach out!
+            </div>
           </div>
         </div>
       </section>
@@ -107,21 +111,28 @@
 
         <ul class="news-list">
           <li>
-            <span class="news-date">July 2026</span>
+            <span class="news-date">Dec 2026</span>
+            <span>
+              <!-- TODO: replace placeholder link once the paper is public -->
+              <a href="https://x1anwang.github.io/" target="_blank" rel="noopener">BrowSA</a> was accepted to ICLR'27.
+            </span>
+          </li>
+          <li>
+            <span class="news-date">Jul 2026</span>
             <span>
               <a href="https://dl.acm.org/doi/10.1145/3830418.3843862" target="_blank" rel="noopener">DISCO<sup>*</sup></a>
               was accepted to SOSP'26. This is the last piece of work from my MPhil at HKUST.
             </span>
           </li>
           <li>
-            <span class="news-date">June 2026</span>
+            <span class="news-date">Jun 2026</span>
             <span>
               I will be attending Brown System Week. Looking forward to discussing research with and
               learning from everyone there.
             </span>
           </li>
           <li>
-            <span class="news-date">April 2026</span>
+            <span class="news-date">Apr 2026</span>
             <span>
               <a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ECRTS.2026.17" target="_blank" rel="noopener">MPORA</a>
               was accepted to ECRTS'26. It implements dynamic resource optimization inference with
@@ -158,6 +169,24 @@
   <footer class="site-footer">&copy; 2026 Xian Wang</footer>
 
   <script src="./util/theme.js"></script>
+  <script>
+    // News: show the latest 3 items; older ones are reachable by scrolling inside the list.
+    (function () {
+      var list = document.querySelector('.news-list');
+      if (!list) return;
+      var VISIBLE = 3;
+      function fit() {
+        var items = list.children;
+        if (items.length <= VISIBLE) { list.classList.remove('scrollable'); list.style.maxHeight = ''; return; }
+        list.classList.add('scrollable');
+        var last = items[VISIBLE - 1];
+        list.style.maxHeight = (last.offsetTop - list.offsetTop + last.offsetHeight) + 'px';
+      }
+      fit();
+      window.addEventListener('resize', fit);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    })();
+  </script>
 
 </body>
 </html>

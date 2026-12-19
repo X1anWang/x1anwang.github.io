@@ -5,6 +5,8 @@
   --muted: #555;
   --link: #5499c7;
   --link-hover: #3e7fa5;
+  --accent: #1a56db;
+  --callout-bg: #e8eaee;
   --max-width: 740px;
   /* subtle blue-grey-leaning-grey glow */
   --glow: 0 4px 22px rgba(75, 90, 115, 0.10);
@@ -19,6 +21,8 @@
   --muted: #9aa0a8;
   --link: #7ebed8;      /* lighter blue for dark bg contrast */
   --link-hover: #a8d4e8;
+  --accent: #6ea8ff;
+  --callout-bg: #22252c;
   --glow: 0 4px 22px rgba(0, 0, 0, 0.45);
   --nav-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
 }
@@ -253,6 +257,12 @@ a:hover {
   margin: 0;
 }
 
+.news-list.scrollable {
+  overflow-y: auto;
+  padding-right: 6px;
+  overscroll-behavior: contain;
+}
+
 .news-list li {
   display: grid;
   grid-template-columns: 92px 1fr;
@@ -452,3 +462,15 @@ sup {
   .news-list li { grid-template-columns: 1fr; gap: 2px; }
   .site-footer { margin-top: 20px; padding: 0 18px 24px; }
 }
+
+/* highlighted call-out box (e.g., internship search) */
+.callout {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  background: var(--callout-bg);
+  color: var(--accent);
+  font-weight: 700;
+}
+.callout strong { font-weight: 800; }
