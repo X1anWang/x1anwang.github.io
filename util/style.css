@@ -474,3 +474,16 @@ sup {
   font-weight: 700;
 }
 .callout strong { font-weight: 800; }
+
+/* person links (co-authors, collaborators): look like plain text until hovered */
+a.person,
+.news-list a.person {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+  border-bottom: none;
+}
+a.person:hover,
+.news-list a.person:hover {
+  color: var(--link);
+}
